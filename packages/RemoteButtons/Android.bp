@@ -1,0 +1,24 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+soong_namespace {
+    imports: [
+        "device/lineage/atv",
+    ],
+}
+
+android_app {
+    name: "XiaomiRemoteButtons",
+    srcs: ["src/**/*.kt"],
+    manifest: "AndroidManifest.xml",
+    sdk_version: "system_current",
+    product_specific: true,
+    privileged: true,
+    privapp_allowlist: ":RemoteButtons_privapp_allowlist",
+    asset_dirs: ["assets"],
+    required: ["default-permissions_org.lineageos.remotebuttons.xml"],
+    static_libs: ["RemoteButtons-core"],
+    overrides: ["AmlogicRemoteButtons"],
+}
